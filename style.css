@@ -1,0 +1,437 @@
+/* brand colors */
+.navbar-brand{color:#ff5252 !important;font-weight:700;letter-spacing:1px;}
+.btn-brand{background:#ff5252;border-color:#ff5252;color:#fff;}
+.btn-brand:hover{background:#563434;border-color:#563434;color:#fff;}
+.nav-link:hover,.dropdown-item:hover{color:#ff5252 !important;}
+
+/* NEW: active menu link */
+.nav-link.active{color:#ff5252 !important;font-weight:600;}
+
+/* NEW: soft hover effect on product cards */
+.product-col .card{transition:transform .3s, box-shadow .3s;}
+.product-col .card:hover{transform:translateY(-5px);box-shadow:0 8px 18px rgba(0,0,0,.15);}
+
+/* ===== feature products ===== */
+.feature-products{
+    background:#f8f8f8;
+}
+
+/* heading with red line under it */
+.feature-title{
+    position:relative;
+    color:#555;
+    margin-bottom:60px;
+}
+.feature-title::after{
+    content:'';
+    position:absolute;
+    left:50%;
+    bottom:-14px;
+    transform:translateX(-50%);
+    width:80px;
+    height:5px;
+    border-radius:5px;
+    background:#ff5252;
+}
+
+/* card */
+.product-card{
+    position:relative;
+    border:none;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    transition:transform .3s, box-shadow .3s;
+}
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* image: sab ki height barabar */
+.product-card img{
+    height:220px;
+    object-fit:cover;
+}
+
+/* sale / new badge */
+.sale-badge{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#ff5252;
+    color:#fff;
+    font-weight:600;
+    z-index:2;
+}
+
+/* text */
+.product-card .card-title{
+    color:#555;
+    font-weight:600;
+}
+.stars{
+    color:#f5a623;
+    font-size:16px;
+    letter-spacing:2px;
+}
+.price{
+    color:#333;
+    font-weight:700;
+    font-size:18px;
+    margin:6px 0 12px;
+}
+.price del{
+    color:#999;
+    font-weight:400;
+    font-size:14px;
+}
+
+@media (max-width:576px){
+    .product-card img{ height:160px; }
+}
+
+/* ===== offer banner ===== */
+.offer-banner{
+    background:linear-gradient(120deg,#ff5252,#563434);
+    color:#fff;
+    border-radius:12px;
+    max-width:1140px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:20px 30px;
+    overflow:hidden;
+}
+
+.offer-tag{
+    display:inline-block;
+    background:#fff;
+    color:#ff5252;
+    font-size:13px;
+    font-weight:700;
+    padding:5px 16px;
+    border-radius:30px;
+    margin-bottom:12px;
+}
+
+.offer-title{
+    font-size:46px;
+    font-weight:800;
+    line-height:56px;
+    margin-bottom:10px;
+}
+.offer-title span{
+    color:#ffe066;          /* peela rang */
+}
+
+.offer-text{
+    color:#fff;
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.offer-code{
+    color:#fff;
+    margin-bottom:20px;
+}
+.offer-code b{
+    border:2px dashed #fff;
+    padding:3px 12px;
+    border-radius:6px;
+    letter-spacing:2px;
+}
+
+/* bara gol discount */
+.offer-circle{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:6px dashed #fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.12);
+}
+.offer-circle .big{
+    font-size:58px;
+    font-weight:800;
+    line-height:1;
+}
+.offer-circle .small{
+    font-size:24px;
+    font-weight:700;
+}
+
+/* mobile */
+@media (max-width:768px){
+    .offer-banner{ padding:10px 15px; margin-left:12px; margin-right:12px; }
+    .offer-title{ font-size:32px; line-height:42px; }
+}
+
+/* ===== why us ===== */
+.why-us{
+    background:#fff;
+}
+
+/* heading with red line under it */
+.why-title{
+    position:relative;
+    color:#555;
+    margin-bottom:60px;
+}
+.why-title::after{
+    content:'';
+    position:absolute;
+    left:50%;
+    bottom:-14px;
+    transform:translateX(-50%);
+    width:80px;
+    height:5px;
+    border-radius:5px;
+    background:#ff5252;
+}
+
+/* box */
+.why-box{
+    background:#f2f2f2;
+    padding:35px 25px;
+    border-radius:12px;
+    transition:transform .3s, box-shadow .3s, background .3s;
+}
+.why-box:hover{
+    transform:translateY(-6px);
+    background:#fff;
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+}
+
+/* round icon */
+.why-icon{
+    width:80px;
+    height:80px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:#ff5252;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+}
+
+.why-box h5{
+    color:#333;
+    font-weight:700;
+    margin-bottom:10px;
+}
+.why-box p{
+    color:#555;
+    margin-bottom:0;
+}
+
+/* ===== fashion page ===== */
+
+/* top banner */
+.fashion-hero{
+    background:linear-gradient(120deg,#ff5252,#563434);
+    color:#fff;
+    padding:60px 0;
+}
+.fashion-hero p{
+    color:#fff;
+    font-size:18px;
+    margin:0;
+}
+
+/* filter buttons */
+.filter-btn{
+    border:2px solid #ff5252;
+    color:#ff5252;
+    border-radius:30px;
+    padding:6px 24px;
+    margin:4px;
+    transition:.3s;
+}
+.filter-btn:hover,
+.filter-btn.active{
+    background:#ff5252;
+    color:#fff;
+}
+
+/* product card */
+.product-card{
+    position:relative;
+    border:none;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    transition:transform .3s, box-shadow .3s;
+}
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* image box (emoji placeholder).
+   Apni image lagane ke liye <div class="product-img">..</div> ki jagah
+   <img src="img/shirt.jpg" class="card-img-top" alt="Shirt"> likho */
+.product-img{
+    height:200px;
+    background:#f2f2f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+}
+.product-card img{
+    height:200px;
+    object-fit:cover;
+}
+
+.sale-badge{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#ff5252;
+    color:#fff;
+    font-weight:600;
+    z-index:2;
+}
+.product-card .card-title{ color:#555; font-weight:600; }
+.stars{ color:#f5a623; letter-spacing:2px; }
+.price{ color:#333; font-weight:700; font-size:18px; margin:6px 0 12px; }
+.price del{ color:#999; font-weight:400; font-size:14px; }
+
+@media (max-width:576px){
+    .product-img, .product-card img{ height:140px; font-size:56px; }
+    .fashion-hero{ padding:40px 0; }
+}
+
+
+/* ===== footer ===== */
+.mall-footer{
+    background:#111;
+    color:#8a8a8a;
+    font-size:14px;
+    padding:60px 0 20px;
+    margin-top:60px;
+}
+.mall-footer p{
+    color:#8a8a8a;
+    margin-bottom:6px;
+}
+.mall-footer a{
+    color:#8a8a8a;
+    text-decoration:none;
+    transition:color .3s;
+}
+.mall-footer a:hover{
+    color:#ff5252;
+}
+
+/* logo */
+.footer-logo{
+    color:#ff5252 !important;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* headings */
+.mall-footer h6{
+    color:#fff;
+    font-weight:700;
+    margin-bottom:18px;
+    position:relative;
+    padding-bottom:10px;
+}
+.mall-footer h6::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:35px;
+    height:3px;
+    border-radius:3px;
+    background:#ff5252;
+}
+
+/* lists */
+.mall-footer ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+.mall-footer ul li{
+    margin-bottom:10px;
+}
+
+/* social icons */
+.footer-social{
+    margin-top:15px;
+}
+.footer-social a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    margin-right:8px;
+    border-radius:50%;
+    background:#2a2a2a;
+    color:#fff;
+    font-weight:700;
+    transition:background .3s, transform .3s;
+}
+.footer-social a:hover{
+    background:#ff5252;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+/* newsletter */
+.footer-news{
+    display:flex;
+    max-width:380px;
+}
+.footer-news input{
+    flex:1;
+    min-width:0;
+    padding:10px 16px;
+    border:none;
+    border-radius:30px 0 0 30px;
+    outline:none;
+}
+.footer-news button{
+    padding:10px 20px;
+    border:none;
+    background:#ff5252;
+    color:#fff;
+    border-radius:0 30px 30px 0;
+    transition:background .3s;
+}
+.footer-news button:hover{
+    background:#563434;
+}
+
+/* bottom bar */
+.mall-footer hr{
+    border:none;
+    background:#444;
+    height:1px;
+    margin:35px 0 20px;
+    opacity:1;
+}
+.footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+}
+.footer-bottom p{
+    margin:0;
+}
+
+@media (max-width:576px){
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+    }
+}

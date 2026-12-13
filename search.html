@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - City Mall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fashion.css">
+
+    <style>
+        .big-search .form-control{
+            border:2px solid #ff5252;
+            border-right:none;
+            border-radius:30px 0 0 30px;
+            padding:12px 20px;
+        }
+        .big-search .form-control:focus{ box-shadow:none; }
+        .big-search .btn{
+            border-radius:0 30px 30px 0;
+            padding:12px 30px;
+        }
+        .chip{
+            display:inline-block;
+            background:#f2f2f2;
+            color:#555;
+            padding:5px 16px;
+            border-radius:30px;
+            margin:4px;
+            text-decoration:none;
+            font-size:14px;
+        }
+        .chip:hover{ background:#ff5252; color:#fff; }
+        .cat-link{ font-size:12px; color:#ff5252; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <!-- top bar -->
+    <div class="bg-dark text-light small py-2">
+        <div class="container d-flex justify-content-between">
+            <span>Free delivery on orders over $50</span>
+            <span>
+                <a href="#" class="text-light text-decoration-none me-3">Store Locator</a>
+                <a href="#" class="text-light text-decoration-none">Help</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CITY MALL</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mallNav" aria-controls="mallNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mallNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Fashion</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="fashion.html?cat=men">Men</a></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=women">Women</a></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=kids">Kids</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=accessories">Accessories</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Electronics</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="electronics.html?cat=mobiles">Mobiles</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=laptops">Laptops</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=tv-fridge">TV / Fridge</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=appliances">Home Appliances</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="beauty.html">Beauty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food-court.html">Food Court</a></li>
+                    <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <!-- search: GET form, search.html?q=... kholta hai -->
+                <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search" action="search.html" method="get">
+                    <input class="form-control me-2" type="search" name="q" id="navInput" placeholder="Search products..." aria-label="Search">
+                    <button class="btn btn-brand" type="submit">Search</button>
+                </form>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="text-secondary text-decoration-none">Account</a>
+                    <a href="#" class="text-secondary text-decoration-none position-relative">
+                        Cart
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- top banner with big search box -->
+    <section class="fashion-hero text-center">
+        <div class="container">
+            <h1 class="fw-bold mb-3">Search Products</h1>
+            <form class="big-search d-flex mx-auto" style="max-width:600px;" action="search.html" method="get">
+                <input type="search" class="form-control" name="q" id="bigInput" placeholder="Try: shirt, phone, pizza, perfume...">
+                <button class="btn btn-light fw-bold" type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- results -->
+    <section class="container my-5">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <h5 id="resultTitle" class="mb-0 text-secondary"></h5>
+            <select id="sortSelect" class="form-select w-auto">
+                <option value="default">Sort by: Default</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="row g-3" id="results"></div>
+
+        <!-- nothing found -->
+        <div id="noResult" class="text-center d-none py-5">
+            <div style="font-size:60px;">&#128533;</div>
+            <h5 class="text-secondary">No products found.</h5>
+            <p class="text-secondary">Try another word, or pick one of these:</p>
+            <a class="chip" href="search.html?q=shirt">shirt</a>
+            <a class="chip" href="search.html?q=phone">phone</a>
+            <a class="chip" href="search.html?q=laptop">laptop</a>
+            <a class="chip" href="search.html?q=perfume">perfume</a>
+            <a class="chip" href="search.html?q=pizza">pizza</a>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-dark text-center text-secondary py-3">
+        <small>Copyright 2026 - City Mall</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== 1. SAARE PRODUCTS =====
+           [naam, qeemat, purani qeemat, icon, category, extra search words, page link]
+           Naya product add karna ho to bas ek line copy karke badal do. */
+        var PRODUCTS = [
+            // Fashion
+            ["Men's Shirt", 40, 55, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOA-8MsICQwzs4b3LX2rtSkLqEUoxQAnKU8Hba9v9oxw&s=10", "Fashion", "men shirt", "fashion.html?cat=men"],
+            ["Men's Jeans", 55, 70, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTFjMNsfAoiED--NGUo9_1j8V57IHsoZ9TqjYCZtpwjA&s=10", "Fashion", "men jeans pant", "fashion.html?cat=men"],
+            ["Women's Dress", 65, 85, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0YFr7CczprifG1oP12OAy28BPlJRYf0gv3KPb98m2bw&s=10", "Fashion", "women dress", "fashion.html?cat=women"],
+            ["Women's Kurti", 35, 45, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7PPxrYeRB1XO6OZZjqtsX5S6KxELKXxavmIc8cTzSPA&s=10", "Fashion", "women kurti", "fashion.html?cat=women"],
+            ["Kids T-Shirt", 15, 20, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSadn_cWAxGbxcemXAF4ljRmBvJaAwgtBYFoMGD5W35Wg&s=10", "Fashion", "kids child tshirt", "fashion.html?cat=kids"],
+            ["Kids Shoes", 25, 32, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0uRr2Ovw2dBPbL2c35bG-ReRgP1pcEM_WjrIkRPzBSA&s=10", "Fashion", "kids child shoes", "fashion.html?cat=kids"],
+            ["Watch", 90, 120, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdwi2Ve1huRWnIW15806DnP7_gEt4mHXAJ3WRsoCIIXQ&s=10", "Fashion", "accessories", "fashion.html?cat=accessories"],
+            ["Sunglasses", 30, 40, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkzTsCcY3Hp7pICZ-8s8USugVRUgxUxVEpC3bcVTL20w&s=10", "Fashion", "accessories glasses", "fashion.html?cat=accessories"],
+            // Electronics
+            ["Smartphone 128GB", 250, 295, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzqvemWG8aewwxOXT8DaQni4m7e5dclWa6tiQdFqfavA&s=10", "Electronics", "mobiles mobile phone", "electronics.html?cat=mobiles"],
+            ["Smartphone 256GB", 400, 450, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrP8iYKJz19l3SN46Xre2QN7ZF0hNGSYLQhzD9kqtH5A&s=10", "Electronics", "mobiles mobile phone", "electronics.html?cat=mobiles"],
+            ["Laptop Core i5", 600, 700, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_LMUlp5SH3JctRuUEUWFqeoqwNWMNh88gV_TXIlLzUQ&s=10", "Electronics", "laptops computer", "electronics.html?cat=laptops"],
+            ["Laptop Core i7", 850, 950, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-rc7OXYuDPJU5AyMQIGCIXfZL5pYApo5pDgSwYVxlRg&s=10", "Electronics", "laptops computer", "electronics.html?cat=laptops"],
+            ["Smart LED TV 43\"", 320, 400, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_M3FvkPiJvs1SL0y8q6FoizoOKmjwa8zW8as8Hnpe6Q&s=10", "Electronics", "tv television", "electronics.html?cat=tv-fridge"],
+            ["Refrigerator", 520, 600, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVluny3tW4o4hxkV6fS4G9FP4ib3u6ZPNnDuCoaYND9w&s=10", "Electronics", "fridge", "electronics.html?cat=tv-fridge"],
+            ["Ceiling Fan", 45, 55, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrBz7wNFmnbBAgPZxwzqZRZWwndq6ePzBnmf2omf07QQ&s=10", "Electronics", "home appliances", "electronics.html?cat=appliances"],
+            ["Microwave Oven", 110, 122, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbc1CImbTVFcj5aeYzvY6PkiDm-o9jCbH7S-G6rFCw9g&s=10", "Electronics", "home appliances", "electronics.html?cat=appliances"],
+            // Beauty
+            ["Matte Lipstick", 12, 15, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTINF1THo0lx-NFKyPObDmviMJKT-raA5PBOf8oMWXolQ&s=10", "Beauty", "makeup", "beauty.html"],
+            ["Nail Polish Set", 10, 13, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgaxfs41RkilrFg0ZrHSHqpPDjKn7Bjy8pdeSbHAMfvQ&s=10", "Beauty", "makeup", "beauty.html"],
+            ["Face Moisturizer", 18, 22, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdtO8su5lUrrVPS7sjhyPiJ0-WtL4Uro0gk6_DZUO8-w&s=10", "Beauty", "skincare cream", "beauty.html"],
+            ["Face Wash", 8, 10, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvfwYe1p_n8bgtESP2NL-1sVCKFwKnlHzbBcrqtrhhFg&s=10", "Beauty", "skincare", "beauty.html"],
+            ["Shampoo", 9, 12, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP9JzoxLN8hCPdTe6SxTvB4wOjAjaYVnRLBcAiv2RHKA&s=10", "Beauty", "hair care haircare", "beauty.html"],
+            ["Hair Oil", 7, 8, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHDrJAeRJiYVRcocTkbfixfb-LlrryVWdM7geq2-d0IA&s=10", "Beauty", "hair care haircare", "beauty.html"],
+            ["Women's Perfume", 45, 60, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUo8QVgPUNXwUHTuqAKYfev4nay7UcQ-K84TXuzSWevQ&s=10", "Beauty", "perfumes fragrance", "beauty.html"],
+            ["Men's Perfume", 40, 53, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReAipxntUEKWKEFSogdoPmqCixti7FG2dVgRwIvsD0Jg&s=10", "Beauty", "perfumes fragrance", "beauty.html"],
+            // Food
+            ["Chicken Biryani", 5, 6, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_g3Fzd0rHvCFT4oCZo5suxAYcm3vbmzVviWJJpZsg6A&s=10", "Food", "desi rice", "food-court.html"],
+            ["Chicken Karahi", 9, 11, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFVL-fXMMl5xEAR8glPB2S7NguKd6DJid6kGCy_RlsMw&s=10", "Food", "desi", "food-court.html"],
+            ["Zinger Burger", 4, 5, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiFHR4UojjUcoLdMq-9aw1GWFMGr6RM1_CUxeWcqYFOQ&s=10", "Food", "fast food burger", "food-court.html"],
+            ["Pizza", 8, 10, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCYhPxkayg3dYLf5QOLLrqCIdPgfEBzGmFmZJVIQI9Q&s=10", "Food", "fast food", "food-court.html"],
+            ["Cold Drink", 1, 1.5, "\u{1F964}", "Food", "drinks juice", "food-court.html"],
+            ["Coffee", 3, 4, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTILYyZPeBUIKqwrF_U1YRJkiBA1l0fezXAFyAeGDiTnA&s=10", "Food", "drinks tea", "food-court.html"],
+            ["Ice Cream", 2, 3, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHr5xpbJqPE9VvvsaeX7I7HUmQNWhS9AI4TnLz1_iORg&s=10", "Food", "desserts sweet", "food-court.html"],
+            ["Chocolate Cake", 4, 4.5, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT37fPzWa8ceeQWREwVbghOp4wbNaEHtEGMGgcYrlRdBQ&s=10", "Food", "desserts sweet", "food-court.html"]
+        ];
+
+        /* ===== 2. URL se search word lo (search.html?q=shirt) ===== */
+        var params = new URLSearchParams(window.location.search);
+        var rawQuery = (params.get("q") || "").trim();
+        var words = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
+        document.getElementById("bigInput").value = rawQuery;
+        document.getElementById("navInput").value = rawQuery;
+
+        /* ===== 3. Products dhoondo ===== */
+        // har word naam, category ya extra words mein hona chahiye
+        var found = PRODUCTS.filter(function (p) {
+            var text = (p[0] + " " + p[4] + " " + p[5]).toLowerCase();
+            return words.every(function (w) { return text.indexOf(w) !== -1; });
+        });
+
+        /* ===== 4. Cards dikhao ===== */
+        var grid = document.getElementById("results");
+        var title = document.getElementById("resultTitle");
+        var noResult = document.getElementById("noResult");
+
+        function show(list) {
+            grid.innerHTML = list.map(function (p) {
+                var imghtml = (p[3].indexOf("http") === 0 || p[3].indexOf("/") !== -1 || p[3].indexOf(".") !==-1)
+                ? '<img src="' + p[3] + '" alt="' + p[0] + '" style="with:100%;">'
+                : p[3];
+
+                return '<div class="col-6 col-md-4 col-lg-3">' +
+                    '<div class="card product-card h-100">' +
+                        '<div class="product-img">' + imghtml + '</div>' +
+                        '<div class="card-body text-center">' +
+                            '<h6 class="card-title">' + p[0] + '</h6>' +
+                            '<a class="cat-link" href="' + p[6] + '">' + p[4] + '</a>' +
+                            '<p class="price">$' + p[1] + ' <del>$' + p[2] + '</del></p>' +
+                            '<button class="btn btn-brand btn-sm add-cart">Add to cart</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join("");
+
+            noResult.classList.toggle("d-none", list.length > 0);
+        }
+
+        // heading likho
+        if (rawQuery === "") {
+            title.textContent = "All products (" + found.length + ")";
+        } else {
+            title.textContent = found.length + " result(s) for \u201C" + rawQuery + "\u201D";
+        }
+
+        show(found);
+
+        /* ===== 5. Sort ===== */
+        document.getElementById("sortSelect").addEventListener("change", function () {
+            var list = found.slice();
+            if (this.value === "low")  { list.sort(function (a, b) { return a[1] - b[1]; }); }
+            if (this.value === "high") { list.sort(function (a, b) { return b[1] - a[1]; }); }
+            show(list);
+        });
+
+        /* ===== 6. Add to cart (navbar ka number barhta hai) ===== */
+        var cartCount = 0;
+        grid.addEventListener("click", function (e) {
+            if (!e.target.classList.contains("add-cart")) { return; }
+            cartCount++;
+            document.getElementById("cartCount").textContent = cartCount;
+
+            var btn = e.target;
+            btn.textContent = "Added \u2713";
+            setTimeout(function () { btn.textContent = "Add to cart"; }, 1000);
+        });
+    </script>
+</body>
+</html>

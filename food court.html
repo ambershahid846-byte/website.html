@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Court - City Mall</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fashion.css">
+</head>
+<body>
+    <!-- top bar -->
+    <div class="bg-dark text-light small py-2">
+        <div class="container d-flex justify-content-between">
+            <span>Free delivery on orders over $50</span>
+            <span>
+                <a href="#" class="text-light text-decoration-none me-3">Store Locator</a>
+                <a href="#" class="text-light text-decoration-none">Help</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CITY MALL</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mallNav" aria-controls="mallNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mallNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Fashion</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="fashion.html?cat=men">Men</a></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=women">Women</a></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=kids">Kids</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="fashion.html?cat=accessories">Accessories</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Electronics</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="electronics.html?cat=mobiles">Mobiles</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=laptops">Laptops</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=tv-fridge">TV / Fridge</a></li>
+                            <li><a class="dropdown-item" href="electronics.html?cat=appliances">Home Appliances</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="beauty.html">Beauty</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="food-court.html">Food Court</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search" id="searchForm">
+                    <input class="form-control me-2" type="search" id="searchInput" placeholder="Search food..." aria-label="Search">
+                    <button class="btn btn-brand" type="submit">Search</button>
+                </form>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="text-secondary text-decoration-none">Account</a>
+                    <a href="#" class="text-secondary text-decoration-none position-relative">
+                        Cart
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- top banner -->
+    <section class="fashion-hero text-center">
+        <div class="container">
+            <h1 class="fw-bold">Food Court</h1>
+            <p>Desi, Fast Food, Drinks and Desserts</p>
+        </div>
+    </section>
+
+    <!-- products -->
+    <section class="container my-5" id="products">
+
+        <!-- filter buttons -->
+        <div class="d-flex flex-wrap justify-content-center mb-4">
+            <button class="btn filter-btn active" data-filter="all">All</button>
+            <button class="btn filter-btn" data-filter="desi">Desi</button>
+            <button class="btn filter-btn" data-filter="fastfood">Fast Food</button>
+            <button class="btn filter-btn" data-filter="drinks">Drinks</button>
+            <button class="btn filter-btn" data-filter="desserts">Desserts</button>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- DESI -->
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desi">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge">Popular</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_g3Fzd0rHvCFT4oCZo5suxAYcm3vbmzVviWJJpZsg6A&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chicken Biryani</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$15 <del>$20</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desi">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge">Popular</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-4GJ-yNHgTbDVqFSW4CIWVdyC4LahtAHGATVR1r-eYg&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chicken Pulao</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$20 <del>$25</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desi">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge">Popular</span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0R2b2heTSTz389tfYYpY46WzP1VwEVaUlQK2bUPsa9A&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chicken Handi</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$25 <del>$30</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desi">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFVL-fXMMl5xEAR8glPB2S7NguKd6DJid6kGCy_RlsMw&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Delicious Chicken Karahi</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$16 <del>$20</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAST FOOD -->
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="fastfood">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge"></span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiFHR4UojjUcoLdMq-9aw1GWFMGr6RM1_CUxeWcqYFOQ&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Zinger Burger</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$40 <del>$50</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+              <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="fastfood">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge"></span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUHhrLzSnEsjI7e0JAwiW4ASlUzgBzGAOAtMYvZsfm_Q&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chiken Burger</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$35 <del>$40</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+              <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="fastfood">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge"></span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNCYhPxkayg3dYLf5QOLLrqCIdPgfEBzGmFmZJVIQI9Q&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Pizza</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$4 <del>$5</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="fastfood">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7d63yjedWspBKxLs-Ti28Ovv4Tfe1EQd3bbPw_dWOOQ&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Broast Buget</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$8 <del>$10</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRINKS -->
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="drinks">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRdoiX16MfokZFkv_mqhYiDaj2aMrBoiKeYALjdLeZuA&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Cold Drink Coke</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$1 <del>$1.5</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+             <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="drinks">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs4vfeabVkpBJDnuIhS0L7I5Xc2rkb4pdlKnAdSKuulA&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Fruti Float Mango 250ml</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$1 <del>$1.5</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+             <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="drinks">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSRNaAwSI_dWk9SLCDVF8emd4WlU9O651TH1tvorCftA&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chai</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$12 <del>$15</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="drinks">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge"></span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTILYyZPeBUIKqwrF_U1YRJkiBA1l0fezXAFyAeGDiTnA&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Espresso Strong Coffee</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$20 <del>$25</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESSERTS -->
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desserts">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHr5xpbJqPE9VvvsaeX7I7HUmQNWhS9AI4TnLz1_iORg&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Cup Ice Cream</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$10 <del>$15</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+             <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desserts">
+                <div class="card product-card h-100">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaIX6ymbopP-Ul1YfCnPIEBc8cuvgOFg5sLEMrsTIDXQ&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Cone Ice Cream</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$8 <del>$10</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+             <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desserts">
+                <div class="card product-card h-100">
+                    <img src="https://static.vecteezy.com/system/resources/previews/024/106/518/non_2x/fresh-sweet-ice-cream-cake-with-chocolate-syrup-and-berries-on-transparent-background-png.png">
+                    <div class="card-body text-center">
+                        <h6 class="card-title"> Ice Cream Cake</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="price">$12 <del>$15</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3 product-col" data-cat="desserts">
+                <div class="card product-card h-100">
+                    <span class="badge sale-badge"></span>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT37fPzWa8ceeQWREwVbghOp4wbNaEHtEGMGgcYrlRdBQ&s=10">
+                    <div class="card-body text-center">
+                        <h6 class="card-title">Chocolate Cake</h6>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                        <p class="price">$18 <del>$20</del></p>
+                        <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResult" class="text-center text-secondary fs-5 d-none">No food found.</p>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-dark text-center text-secondary py-3">
+        <small>Copyright 2026 - City Mall</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="fashion.js"></script>
+</body>
+</html>
