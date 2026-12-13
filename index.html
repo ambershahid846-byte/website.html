@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITY MALL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- top bar -->
+    <div class="bg-dark text-light small py-2">
+        <div class="container d-flex justify-content-between">
+            <span>Free delivery on orders over $50</span>
+            <span>
+                <a href="store locator.html" class="text-light text-decoration-none me-3">Store Locator</a>
+                <a href="help.html" class="text-light text-decoration-none">Help</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- header / navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">CITY MALL</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mallNav" aria-controls="mallNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mallNav">
+
+                <!-- menu -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Fashion</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="Fashion.html">Men</a></li>
+                            <li><a class="dropdown-item" href="Fashion.html">Women</a></li>
+                            <li><a class="dropdown-item" href="Fashion.html">Kids</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Accessories</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Electronics</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="electronics.html">Mobiles</a></li>
+                            <li><a class="dropdown-item" href="electronics.html">Laptops</a></li>
+                            <li><a class="dropdown-item" href="electronics.html">Cameras</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="beauty.html">Beauty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="food court.html">Food Court</a></li>
+                    <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact us.html">Contact Us</a></li>
+                </ul>
+
+                <!-- search (NEW: ids added) -->
+              <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search" action="search.html" method="get">
+                 <input class="form-control me-2" type="search" name="q" id="searchInput" placeholder="Search products..." aria-label="Search">
+                 <button class="btn btn-brand" type="submit">Search</button>
+               </form>
+
+                <!-- account + cart (NEW: id on the badge) -->
+                <div class="d-flex align-items-center gap-3">
+                    <a href="account.html" class="text-secondary text-decoration-none">Account</a>
+                    <a href="cart.html" class="text-secondary text-decoration-none position-relative">
+                        Cart
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+    <br>
+
+    <!-- slider -->
+    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://img.lazcdn.com/us/domino/9f2c3afe-b11f-4f27-807c-ab495eabe2a8_PK-1976-688.jpg_2200x2200q80.jpg_.avif" class="d-block w-100" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+                <img src="https://img.lazcdn.com/us/domino/7f41a30e-c729-4ff0-bf98-613840e2a7d3_PK-1976-688.jpg_2200x2200q80.jpg_.avif" class="d-block w-100" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+                <img src="https://img.lazcdn.com/us/domino/540da8f0-9278-4bce-9a92-bd1e6d98e2b7_PK-1976-688.jpg_2200x2200q80.jpg_.avif" class="d-block w-100" alt="Slide 3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <h2 class="feature-title text-center fw-bold pt-5" id="products">Our Categeory</h2>
+
+    <!-- products -->
+    <div class="container my-4"> 
+        <div class="row g-4">
+  <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReAipxntUEKWKEFSogdoPmqCixti7FG2dVgRwIvsD0Jg&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Men perfume Luxury</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$350 <del>$500</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+  <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrp3Pttcn5TDvDcl_PNlN6jLMdPyWs9qzf01vwtu4Fzw&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Samba Shoes</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$500 <del>$650</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+           <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlMstpOXYD2gNJWgxrPn72mY3fsLGGjJkhY7QAabB6dw&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Head Phones</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$400 <del>$500</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+                  <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkzTsCcY3Hp7pICZ-8s8USugVRUgxUxVEpC3bcVTL20w&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Sun Glasses</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$350 <del>$500</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+              <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkKCOhfRM8kIorlIj5ubwRR-guwltosoaUecWMWRJkkg&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Shopping Bags</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$200 <del>$300</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+             <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeJk_pFCRvvgf0IcU0PWo8gkgcJ2-dZakWPJIIAQFe5Q&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Water Bottle</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$250 <del>$400</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+              <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRskRR0xutwP4jMwTrgMG8juzcT5aakpj3LkxU68HaRRw&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Ear Buds</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$700 <del>$850</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+                  <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuvDVZubx47h0HivAJ3rSSB1_f7rCzryf5bTthcF4XYQ&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Men Bread Trimmer,Shaving Machines</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$350 <del>$450</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+              </div>
+
+        </div>
+        <!-- NEW: shown when search finds nothing -->
+        <p id="noResult" class="text-center text-secondary fs-5 d-none">No products found.</p>
+    </div>
+
+   
+     <!-- ===== FEATURE PRODUCTS ===== -->
+    <section class="feature-products py-5">
+        <div class="container">
+
+            <h2 class="feature-title text-center fw-bold" id="products">Feature Products</h2>
+
+            <div class="row g-3">
+
+                <!-- product 1 -->
+                <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">-23%</span>
+                        <img src="https://easybuy.com.pk/cdn/shop/files/Audionic_Signature_S680_wireless_earbuds.png?v=1784721914" class="card-img-top" alt="Clothing">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Audionic S680 Earbuds 40H Play Time </h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$500 <del>$650</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- product 2 -->
+                <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">-20%</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTinYXR0BvnC16Rghp7jphTEhTwNqqB2rY16w5cTyJ_Kw&s=10" class="card-img-top" alt="Bags">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Bags</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <p class="price">$600 <del>$750</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- product 3 -->
+                <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Pk_ZaEibMX93XsblXLsnQF0wXV4dzFcs1qxZ23j22g&s" class="card-img-top" alt="Product 3">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Best Natural Skin Care</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+                            <p class="price">$500 <del>$650</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- product 4 -->
+                <div class="col-6 col-md-4 col-lg-3 product-col">
+                    <div class="card product-card h-100">
+                        <span class="badge sale-badge">New</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDi6HB25uxJ92ZRZnFw-Rj2l-lkiHrHLNXC7umR1iqWw&s=10" class="card-img-top" alt="Product 4">
+                        <div class="card-body text-center">
+                            <h6 class="card-title">Moderns Men S Watch</h6>
+                            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <p class="price">$800 <del>$950</del></p>
+                            <button class="btn btn-brand btn-sm add-cart">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- products 5 to 8: copy any block above and change image, name and price -->
+
+            </div>
+
+            <!-- shown when search finds nothing -->
+            <p id="noResult" class="text-center text-secondary fs-5 d-none">No products found.</p>
+        </div>
+    </section>
+
+        <!-- ===== OFFER BANNER ===== -->
+    <section class="offer-banner my-5">
+        <div class="container">
+            <div class="row align-items-center text-center text-md-start">
+
+                <!-- left: text -->
+                <div class="col-md-7 py-4">
+                    <span class="offer-tag">Limited Time Offer</span>
+                    <h2 class="offer-title">Mega Sale <span>50% OFF</span></h2>
+                    <p class="offer-text">On fashion, electronics and beauty. Free delivery on orders over $50.</p>
+                    <p class="offer-code">Use code: <b>MALL50</b></p>
+                    <a href="#products" class="btn btn-light btn-lg rounded-pill px-5 fw-bold">Shop Now</a>
+                </div>
+
+                <!-- right: big discount circle -->
+                <div class="col-md-5 d-none d-md-flex justify-content-center">
+                    <div class="offer-circle">
+                        <span class="big">50%</span>
+                        <span class="small">OFF</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- ===== WHY US ===== -->
+    <section class="why-us py-5">
+        <div class="container">
+
+            <h2 class="why-title text-center fw-bold">Why Us</h2>
+
+            <div class="row g-4 text-center">
+
+                <!-- fast delivery -->
+                <div class="col-md-4">
+                    <div class="why-box h-100">
+                        <div class="why-icon">&#128666;</div>
+                        <h5>Fast Delivery</h5>
+                        <p>Your order reaches your door quickly, safely and on time.</p>
+                    </div>
+                </div>
+
+                <!-- best quality -->
+                <div class="col-md-4">
+                    <div class="why-box h-100">
+                        <div class="why-icon">&#127775;</div>
+                        <h5>Best Quality</h5>
+                        <p>We sell only original and carefully checked products.</p>
+                    </div>
+                </div>
+
+                <!-- cash on delivery -->
+                <div class="col-md-4">
+                    <div class="why-box h-100">
+                        <div class="why-icon">&#128181;</div>
+                        <h5>Cash on Delivery</h5>
+                        <p>Pay in cash when your order arrives. No advance payment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="mall-footer">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- about -->
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="footer-logo">CITY MALL</a>
+                    <p class="mt-3">Your one stop shop for fashion, electronics, beauty and food. Quality products at the best prices.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">in</a>
+                        <a href="#" title="Twitter">t</a>
+                        <a href="#" title="YouTube">&#9654;</a>
+                    </div>
+                </div>
+
+                <!-- quick links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Quick Links</h6>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="store-locator.html">Store Locator</a></li>
+                        <li><a href="help.html">Help</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- shop -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6>Shop</h6>
+                    <ul>
+                        <li><a href="fashion.html">Fashion</a></li>
+                        <li><a href="electronics.html">Electronics</a></li>
+                        <li><a href="beauty.html">Beauty</a></li>
+                        <li><a href="food-court.html">Food Court</a></li>
+                        <li><a href="account.html">My Account</a></li>
+                    </ul>
+                </div>
+
+                <!-- contact + newsletter -->
+                <div class="col-lg-5 col-md-6">
+                    <h6>Contact</h6>
+                    <ul>
+                        <li>&#128205; City Mall, Main Road, Karachi, Pakistan</li>
+                        <li>&#128222; +92 300 0000000</li>
+                        <li>&#9993; info@citymall.com</li>
+                        <li>&#128339; Mon - Sun, 11:00 AM - 11:00 PM</li>
+                    </ul>
+
+                    <h6 class="mt-3">Newsletter</h6>
+                    <form class="footer-news" id="newsForm">
+                        <input type="email" id="newsEmail" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <small id="newsMsg" class="d-block mt-2"></small>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="footer-bottom">
+                <p>Copyright 2026 - City Mall. All rights reserved.</p>
+                <p>&#128666; Fast Delivery &nbsp;|&nbsp; &#127775; Best Quality &nbsp;|&nbsp; &#128181; Cash on Delivery</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- newsletter: is script ko Bootstrap JS ke neeche rakho -->
+    <script>
+        document.getElementById("newsForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var msg = document.getElementById("newsMsg");
+            msg.textContent = "Thank you for subscribing!";
+            msg.style.color = "#7CFC9A";
+            this.reset();
+        });
+    </script>
+
+    
+    
+
+
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
